@@ -33,8 +33,8 @@ public class Main {
 
             switch (choice) {
                 case 1 -> showBalance(balance);
-                case 2 -> balance = balance + deposit();
-                case 3 -> System.out.println("Show Withdraw");
+                case 2 -> balance += deposit();
+                case 3 -> balance -= withdraw(balance);
                 case 4 -> isRuning = false;
                 default -> System.out.println("invalid Choice");
                     
@@ -43,9 +43,8 @@ public class Main {
             }
         }
 
-        // withdraw()
-
-        // EXIT MESSAGE
+        System.out.println("-----------******------------");
+        System.out.println("Thank you! have a nice day ^^");
 
         scanner.close();
     }
@@ -54,7 +53,7 @@ public class Main {
         System.out.printf("$%.2f\n", balance);
     }
    
-    static double deposit(){
+    static double deposit(){    
 
         double amount;
 
@@ -62,12 +61,32 @@ public class Main {
         amount = scanner.nextDouble();
 
         if(amount <0){
-            System.out.println("Amount cant be negative");
+            System.out.println("Amount can't be negative");
             return 0;
         } else{
             return amount;
         }
 
     }
+
+    static double withdraw(double balance){
+
+        double amount;
+
+        System.out.print("Enter the amount to be withdraw: $");
+        amount = scanner.nextDouble();
+
+        if(amount > balance) {
+            System.out.println("Insuficient funds");
+            return 0;
+        }else if(amount < 0){
+            System.out.println("Amount can't be negative T.T");
+            return 0;
+        }else {
+            return amount;
+        }
+        
+    }
+
 
 }
